@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | Discover Nanchang City</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-nc sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="seal">昌</span> Discover Nanchang</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="scenery.html">Scenic Spots</a></li>
+        <li class="nav-item"><a class="nav-link" href="food.html">Local Food</a></li>
+        <li class="nav-item"><a class="nav-link" href="guide.html">Travel Guide</a></li>
+        <li class="nav-item"><a class="nav-link active" href="admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="section pb-0">
+  <div class="container">
+    <div class="eyebrow">Content Management</div>
+    <h1 class="section-title">Admin Panel</h1>
+    <p class="text-muted">Add, edit, and delete scenic spot and local food records. All changes
+      write directly to the MySQL database and appear immediately on the public pages.</p>
+  </div>
+</header>
+
+<section class="section pt-4">
+  <div class="container">
+
+    <!-- Tabs: Scenery / Food -->
+    <ul class="nav nav-tabs admin-tabs mb-4" id="adminTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="scenery-tab" data-bs-toggle="tab" data-bs-target="#scenery-pane" type="button" role="tab">
+          <i class="bi bi-geo-alt me-1"></i> Scenic Spots <span class="badge-count ms-1" id="sceneryTabCount">0</span>
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="food-tab" data-bs-toggle="tab" data-bs-target="#food-pane" type="button" role="tab">
+          <i class="bi bi-egg-fried me-1"></i> Local Food <span class="badge-count ms-1" id="foodTabCount">0</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- ======================= SCENERY TAB ======================= -->
+      <div class="tab-pane fade show active" id="scenery-pane" role="tabpanel">
+        <div class="row g-4">
+          <!-- Form -->
+          <div class="col-lg-4">
+            <div class="admin-shell">
+              <h5 class="mb-3" id="sceneryFormTitle"><i class="bi bi-plus-circle me-1"></i> Add New Scenic Spot</h5>
+              <form id="sceneryForm">
+                <input type="hidden" id="scenery_id">
+                <div class="mb-3">
+                  <label class="form-label">Name *</label>
+                  <input type="text" class="form-control" id="scenery_name" required placeholder="e.g. Tengwang Pavilion">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Introduction *</label>
+                  <textarea class="form-control" id="scenery_introduction" rows="3" required placeholder="Short description / history"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Address *</label>
+                  <input type="text" class="form-control" id="scenery_address" required placeholder="Street address">
+                </div>
+                <div class="row">
+                  <div class="col-6 mb-3">
+                    <label class="form-label">Opening Time *</label>
+                    <input type="text" class="form-control" id="scenery_opening_time" required placeholder="08:00 - 18:00">
+                  </div>
+                  <div class="col-6 mb-3">
+                    <label class="form-label">Ticket Price *</label>
+                    <input type="text" class="form-control" id="scenery_ticket_price" required placeholder="Free / ¥50">
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Image URL</label>
+                  <input type="url" class="form-control" id="scenery_image_url" placeholder="https://...">
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-seal flex-fill" id="sceneryFormSubmit">
+                    <i class="bi bi-check-lg"></i> Save
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary d-none" id="sceneryFormCancel">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="col-lg-8">
+            <div class="admin-shell">
+              <div class="table-responsive">
+                <table class="table admin-table align-middle">
+                  <thead>
+                    <tr>
+                      <th>Image</th>
+                      <th>Name</th>
+                      <th>Address</th>
+                      <th>Price</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sceneryTableBody">
+                    <tr><td colspan="5" class="text-center text-muted py-4">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= FOOD TAB ======================= -->
+      <div class="tab-pane fade" id="food-pane" role="tabpanel">
+        <div class="row g-4">
+          <!-- Form -->
+          <div class="col-lg-4">
+            <div class="admin-shell">
+              <h5 class="mb-3" id="foodFormTitle"><i class="bi bi-plus-circle me-1"></i> Add New Food Item</h5>
+              <form id="foodForm">
+                <input type="hidden" id="food_id">
+                <div class="mb-3">
+                  <label class="form-label">Name *</label>
+                  <input type="text" class="form-control" id="food_name" required placeholder="e.g. Nanchang Mixed Noodles">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Feature *</label>
+                  <input type="text" class="form-control" id="food_feature" required placeholder="Short highlight / tag">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Taste *</label>
+                  <input type="text" class="form-control" id="food_taste" required placeholder="e.g. Savory, spicy">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Introduction *</label>
+                  <textarea class="form-control" id="food_introduction" rows="3" required placeholder="Description / origin"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Recommended Shop</label>
+                  <input type="text" class="form-control" id="food_recommend_shop" placeholder="Restaurant name">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Image URL</label>
+                  <input type="url" class="form-control" id="food_image_url" placeholder="https://...">
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-seal flex-fill" id="foodFormSubmit">
+                    <i class="bi bi-check-lg"></i> Save
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary d-none" id="foodFormCancel">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="col-lg-8">
+            <div class="admin-shell">
+              <div class="table-responsive">
+                <table class="table admin-table align-middle">
+                  <thead>
+                    <tr>
+                      <th>Image</th>
+                      <th>Name</th>
+                      <th>Feature</th>
+                      <th>Shop</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="foodTableBody">
+                    <tr><td colspan="5" class="text-center text-muted py-4">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Alert toast -->
+<div id="adminAlert" class="alert d-none" role="alert"></div>
+
+<!-- Delete confirmation modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Delete</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to delete <strong id="deleteItemName"></strong>? This action cannot be undone.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom text-center">
+      &copy; 2026 Discover Nanchang City &middot; University Web Development Team Project
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

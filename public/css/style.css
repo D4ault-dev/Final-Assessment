@@ -1,0 +1,410 @@
+/* =============================================================
+   style.css
+   "Discover Nanchang City" - custom styling on top of Bootstrap 5
+   -------------------------------------------------------------
+   Design tokens:
+     Color:
+       --seal-red     #A5241F   deep stamp-red, revolutionary heritage
+       --gold          #C79A3D  imperial / temple gold, ancient culture
+       --jade          #2F6659  Gan River jade-green, nature & scenery
+       --ink           #23201B  near-black warm ink for text
+       --paper         #FBF6EC  warm rice-paper background
+       --paper-dim     #F1E9D8  slightly deeper paper for section bands
+     Type:
+       Display: 'Noto Serif SC' (classical brush-serif, reads Chinese + Latin)
+       Body:    'Inter' (clean, neutral, highly legible utility face)
+     Signature element:
+       A round vermillion "seal stamp" motif (like a Chinese chop /
+       印章) used as a recurring accent on headings and cards -
+       nods to calligraphy scrolls and official document stamps.
+   ============================================================= */
+
+:root {
+  --seal-red: #A5241F;
+  --seal-red-dark: #7E1B17;
+  --gold: #C79A3D;
+  --jade: #2F6659;
+  --ink: #23201B;
+  --paper: #FBF6EC;
+  --paper-dim: #F1E9D8;
+  --paper-card: #FFFFFF;
+
+  --font-display: 'Noto Serif SC', 'Songti SC', serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  --radius: 10px;
+  --shadow-soft: 0 6px 24px rgba(35, 32, 27, 0.08);
+  --shadow-hover: 0 12px 32px rgba(35, 32, 27, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, .display-font {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+a { color: var(--seal-red); text-decoration: none; }
+a:hover { color: var(--seal-red-dark); }
+
+/* -------------------- Seal stamp signature element -------------------- */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2.5px solid var(--seal-red);
+  border-radius: 6px;
+  color: var(--seal-red);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  transform: rotate(-6deg);
+  flex-shrink: 0;
+  background: rgba(165, 36, 31, 0.04);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--seal-red);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+}
+
+/* -------------------- Navbar -------------------- */
+.navbar-nc {
+  background-color: var(--paper);
+  border-bottom: 1px solid rgba(35, 32, 27, 0.08);
+}
+
+.navbar-nc .navbar-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navbar-nc .nav-link {
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0.35rem;
+  position: relative;
+}
+
+.navbar-nc .nav-link.active,
+.navbar-nc .nav-link:hover {
+  color: var(--seal-red);
+}
+
+.navbar-nc .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.2rem; right: 0.2rem; bottom: -4px;
+  height: 2px;
+  background: var(--seal-red);
+}
+
+/* -------------------- Hero -------------------- */
+.hero {
+  position: relative;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(35,25,20,0.55) 0%, rgba(35,25,20,0.72) 100%),
+    url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1600') center/cover no-repeat;
+  padding: 7rem 0 6rem;
+}
+
+.hero .eyebrow { color: var(--gold); }
+.hero .eyebrow::before { background: var(--gold); }
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.15;
+}
+
+.hero p.lead {
+  color: rgba(255,255,255,0.88);
+  max-width: 640px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-stats .stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.hero-stats .stat-label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.03em;
+}
+
+.btn-seal {
+  background-color: var(--seal-red);
+  border-color: var(--seal-red);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.65rem 1.6rem;
+  border-radius: 6px;
+}
+.btn-seal:hover {
+  background-color: var(--seal-red-dark);
+  border-color: var(--seal-red-dark);
+  color: #fff;
+}
+
+.btn-outline-seal {
+  border: 1.5px solid rgba(255,255,255,0.7);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 1.5rem;
+  border-radius: 6px;
+  background: transparent;
+}
+.btn-outline-seal:hover {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+
+/* -------------------- Section bands -------------------- */
+.section { padding: 5rem 0; }
+.section-dim { background-color: var(--paper-dim); }
+
+.section-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* -------------------- Cards -------------------- */
+.nc-card {
+  background: var(--paper-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+  border: 1px solid rgba(35,32,27,0.06);
+}
+
+.nc-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.nc-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.nc-card .card-body {
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.nc-card h3, .nc-card h5 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.nc-card .meta {
+  font-size: 0.85rem;
+  color: #6b655a;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+  border-top: 1px dashed rgba(35,32,27,0.15);
+  padding-top: 0.75rem;
+}
+
+.nc-card .meta span { display: flex; align-items: center; gap: 0.35rem; }
+
+.tag-pill {
+  display: inline-block;
+  background: rgba(199, 154, 61, 0.15);
+  color: var(--gold);
+  border: 1px solid rgba(199,154,61,0.35);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+/* -------------------- Highlight strip (homepage) -------------------- */
+.highlight-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--paper-card);
+  box-shadow: var(--shadow-soft);
+  height: 100%;
+}
+
+.highlight-item .seal { margin-top: 0.15rem; }
+
+/* -------------------- Footer -------------------- */
+footer.site-footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.75);
+  padding: 3rem 0 1.5rem;
+}
+footer.site-footer h5 {
+  color: #fff;
+  font-family: var(--font-display);
+}
+footer.site-footer a { color: rgba(255,255,255,0.75); }
+footer.site-footer a:hover { color: var(--gold); }
+footer.site-footer .footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  font-size: 0.85rem;
+}
+
+/* -------------------- Guide page -------------------- */
+.guide-block {
+  background: var(--paper-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 2rem;
+  height: 100%;
+}
+
+.season-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--paper-dim);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin: 0.25rem 0.35rem 0.25rem 0;
+}
+
+/* -------------------- Admin page -------------------- */
+.admin-shell {
+  background: var(--paper-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  padding: 1.75rem;
+}
+
+.admin-tabs .nav-link {
+  font-weight: 600;
+  color: var(--ink);
+  border-radius: 6px 6px 0 0;
+}
+.admin-tabs .nav-link.active {
+  color: var(--seal-red);
+  border-bottom: 2px solid var(--seal-red);
+  background: transparent;
+}
+
+table.admin-table th {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b655a;
+  border-bottom: 2px solid var(--paper-dim);
+}
+
+table.admin-table td { vertical-align: middle; font-size: 0.92rem; }
+
+table.admin-table img.thumb {
+  width: 56px; height: 56px; object-fit: cover; border-radius: 6px;
+}
+
+.badge-count {
+  background: var(--seal-red);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.form-label { font-weight: 600; font-size: 0.9rem; }
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--seal-red);
+  box-shadow: 0 0 0 0.2rem rgba(165, 36, 31, 0.15);
+}
+
+/* toast-like alert */
+#adminAlert { position: fixed; top: 1rem; right: 1rem; z-index: 2000; min-width: 280px; }
+
+/* -------------------- Utility -------------------- */
+.text-jade { color: var(--jade); }
+.text-gold { color: var(--gold); }
+.bg-jade { background-color: var(--jade); }
+.section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+.loading-placeholder {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6b655a;
+}
+
+/* Keyboard focus visibility */
+a:focus-visible, button:focus-visible, .nav-link:focus-visible {
+  outline: 2px solid var(--seal-red);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* -------------------- Responsive tweaks -------------------- */
+@media (max-width: 767.98px) {
+  .hero { padding: 5rem 0 4rem; text-align: left; }
+  .section { padding: 3.5rem 0; }
+  .hero-stats { gap: 1.5rem; }
+}
